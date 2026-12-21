@@ -11,7 +11,7 @@ app.resizable(width=False,height=False)
 connection = sqlite3.connect('database.db')
 cursor = connection.cursor()
 
-cursor.execute("CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT, national_id TEXT, first_name TEXT, last_name TEXT, email TEXT, mobile_number TEXT,gender INTEGER)")
+cursor.execute("CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT, national_id TEXT, first_name TEXT, last_name TEXT, email TEXT, mobile_number TEXT, address TEXT,gender INTEGER)")
 connection.commit()
 
 #sidebar & buttons
@@ -76,7 +76,14 @@ def add_user():
     mobile_number = Entry(mobile_number_frame,font=("Arial",15))
     mobile_number.pack(side="left",padx=50)
 
+    #address
+    address_frame = Frame(form_frame)
+    address_frame.pack(pady=10)
+    Label(address_frame,text="Address :",width=18,font=("Arial",18),anchor="w").pack(side="left")
+    address = Entry(address_frame,font=("Arial",15))
+    address.pack(side="left",padx=50)
 
+    
     #gender
     gender_frame = Frame(form_frame)
     gender_frame.pack(pady=10)
@@ -84,11 +91,12 @@ def add_user():
     gender = IntVar(value=1)
     male = Radiobutton(gender_frame,text="Male",variable=gender,value=1,font=("Arial",15))
     female = Radiobutton(gender_frame,text="Female",variable=gender,value=2,font=("Arial",15))
-    male.pack(side="left",padx=10)
-    female.pack(side="left",padx=10)
+    male.pack(side="left",padx=45)
+    female.pack(side="left",padx=45)
 
 
-    
+    #add user button
+    Button(form_frame,text="Add User",font=("Arial",15)).pack(pady=50)
 
 
 Button(main_frame,text="Add User",width=15,font=("Arial",15),command=add_user).pack(pady=40)
