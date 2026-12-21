@@ -9,6 +9,9 @@ app.title("Library-Management-System")
 app.state("zoomed")
 app.resizable(width=False,height=False)
 
+#variable for inputs
+entrys = []
+
 #connecting to the database & creating tables and database settings
 connection = sqlite3.connect('database.db')
 cursor = connection.cursor()
@@ -49,6 +52,7 @@ def add_user():
     Label(first_name_frame,text="First Name :",width=18,font=("Arial",18),anchor="w").pack(side="left")
     first_name = Entry(first_name_frame,font=("Arial",15))
     first_name.pack(side="left",padx=50)
+    entrys.append(first_name)
 
     #last name
     last_name_frame = Frame(form_frame)
@@ -56,6 +60,7 @@ def add_user():
     Label(last_name_frame,text="Last Name :",width=18,font=("Arial",18),anchor="w").pack(side="left")
     last_name = Entry(last_name_frame,font=("Arial",15))
     last_name.pack(side="left",padx=50)
+    entrys.append(last_name)
 
     #national id
     national_id_frame = Frame(form_frame)
@@ -63,6 +68,7 @@ def add_user():
     Label(national_id_frame,text="National ID :",width=18,font=("Arial",18),anchor="w").pack(side="left")
     national_id = Entry(national_id_frame,font=("Arial",15))     
     national_id.pack(side="left",padx=50)
+    entrys.append(national_id)
 
     #email
     email_frame = Frame(form_frame)
@@ -70,6 +76,7 @@ def add_user():
     Label(email_frame,text="Email :",width=18,anchor="w",font=("Arial",18)).pack(side="left")
     email = Entry(email_frame,font=("Arial",15))
     email.pack(side="left",padx=50)
+    entrys.append(email)
 
     #mobile number
     mobile_number_frame = Frame(form_frame)
@@ -77,6 +84,7 @@ def add_user():
     Label(mobile_number_frame,anchor="w",text="Mobile Number :",width=18,font=("Arial",18)).pack(side="left")
     mobile_number = Entry(mobile_number_frame,font=("Arial",15))
     mobile_number.pack(side="left",padx=50)
+    entrys.append(mobile_number)
 
     #address
     address_frame = Frame(form_frame)
@@ -84,6 +92,7 @@ def add_user():
     Label(address_frame,text="Address :",width=18,font=("Arial",18),anchor="w").pack(side="left")
     address = Entry(address_frame,font=("Arial",15))
     address.pack(side="left",padx=50)
+    entrys.append(address)
 
 
     #gender
@@ -98,8 +107,8 @@ def add_user():
 
 
     def save_to_db():
-        #uniqueness validation
 
+        #uniqueness validation
         #national id
         cursor.execute("SELECT * FROM users WHERE national_id = ?",(national_id.get(),))
         n_id_result = cursor.fetchone()
@@ -133,18 +142,25 @@ def add_user():
             messagebox.showerror("Formatting error","The national ID must not be less than 10 digits. Please try again.")
             return
 
-        if first_name[0].isupper() != True or last_name[0].isupper() != True:
+        if first_name.get()[0].isupper() != True or last_name.get()[0].isupper() != True:
             messagebox.showerror("Formatting error","The first letters of the first and last name must be capitalized. Please try again.")
+            return
 
         if address.get() == "" or mobile_number.get() == "" or email.get() == "":
             messagebox.showerror("Formatting error","None of the fields should be left empty. Please fill in all the fields.")
             return
 
-        cursor.execute("INSERT INTO users(first_name,last_name,email,mobile_number,address,gender) VALUES(?,?,?,?,?,?)",(first_name.get(),last_name.get(),email.get(),mobile_number.get(),address.get(),gender))
+        #save user in database
+        cursor.execute("INSERT INTO users(first_name,last_name,email,mobile_number,address,gender) VALUES(?,?,?,?,?,?)",(first_name.get(),last_name.get(),email.get(),mobile_number.get(),address.get(),gender.get()))
         connection.commit()
-        
 
-            
+        #successful message
+        messagebox.showinfo("Success","Your information has been successfully registered.")
+
+        #clearing inputs
+        for x in entrys:
+            x.delete()
+
 
     #add user button
     Button(form_frame,text="Add User",font=("Arial",15),command=save_to_db).pack(pady=50)
