@@ -44,30 +44,51 @@ def add_user():
     #first name
     first_name_frame = Frame(form_frame)
     first_name_frame.pack(pady=10)
-    Label(first_name_frame,text="First Name :",font=("Arial",18)).pack(side="left")
+    Label(first_name_frame,text="First Name :",width=18,font=("Arial",18),anchor="w").pack(side="left")
     first_name = Entry(first_name_frame,font=("Arial",15))
     first_name.pack(side="left",padx=50)
 
     #last name
     last_name_frame = Frame(form_frame)
     last_name_frame.pack(pady=10)
-    Label(last_name_frame,text="Last Name :",font=("Arial",18)).pack(side="left")
+    Label(last_name_frame,text="Last Name :",width=18,font=("Arial",18),anchor="w").pack(side="left")
     last_name = Entry(last_name_frame,font=("Arial",15))
     last_name.pack(side="left",padx=50)
 
     #national id
     national_id_frame = Frame(form_frame)
     national_id_frame.pack(pady=10)
-    Label(national_id_frame,text="National ID :",font=("Arial",18)).pack(side="left")
+    Label(national_id_frame,text="National ID :",width=18,font=("Arial",18),anchor="w").pack(side="left")
     national_id = Entry(national_id_frame,font=("Arial",15))     
     national_id.pack(side="left",padx=50)
 
     #email
     email_frame = Frame(form_frame)
     email_frame.pack(pady=10)
-    Label(email_frame,text="Email :",font=("Arial",18)).pack(side="left",padx=34)
+    Label(email_frame,text="Email :",width=18,anchor="w",font=("Arial",18)).pack(side="left")
     email = Entry(email_frame,font=("Arial",15))
     email.pack(side="left",padx=50)
+
+    #mobile number
+    mobile_number_frame = Frame(form_frame)
+    mobile_number_frame.pack(pady=10)
+    Label(mobile_number_frame,anchor="w",text="Mobile Number :",width=18,font=("Arial",18)).pack(side="left")
+    mobile_number = Entry(mobile_number_frame,font=("Arial",15))
+    mobile_number.pack(side="left",padx=50)
+
+
+    #gender
+    gender_frame = Frame(form_frame)
+    gender_frame.pack(pady=10)
+    Label(gender_frame,anchor="w",text="Gender :",width=18,font=("Arial",18)).pack(side="left")
+    gender = IntVar(value=1)
+    male = Radiobutton(gender_frame,text="Male",variable=gender,value=1,font=("Arial",15))
+    female = Radiobutton(gender_frame,text="Female",variable=gender,value=2,font=("Arial",15))
+    male.pack(side="left",padx=10)
+    female.pack(side="left",padx=10)
+
+
+    
 
 
 Button(main_frame,text="Add User",width=15,font=("Arial",15),command=add_user).pack(pady=40)
