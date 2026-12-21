@@ -123,7 +123,7 @@ def add_user():
         email_result = cursor.fetchone()
 
         if email_result is not None:
-            if email.get() == email_result[5]:
+            if email.get() == email_result[4]:
                 messagebox.showerror("Registration Failed","This Email is already registered.")
                 return
 
@@ -132,7 +132,7 @@ def add_user():
         mob_result = cursor.fetchone()
 
         if mob_result is not None:
-            if mobile_number.get() == mob_result[6]:
+            if mobile_number.get() == mob_result[5]:
                 messagebox.showerror("Registration Failed","This Mobile Number is already registered.")
                 return
 
@@ -152,7 +152,7 @@ def add_user():
             return
 
         #save user in database
-        cursor.execute("INSERT INTO users(first_name,last_name,email,mobile_number,address,gender) VALUES(?,?,?,?,?,?)",(first_name.get(),last_name.get(),email.get(),mobile_number.get(),address.get(),gender.get()))
+        cursor.execute("INSERT INTO users(national_id,first_name,last_name,email,mobile_number,address,gender) VALUES(?,?,?,?,?,?,?)",(national_id.get(),first_name.get(),last_name.get(),email.get(),mobile_number.get(),address.get(),gender.get()))
         connection.commit()
 
         #successful message
@@ -160,11 +160,13 @@ def add_user():
 
         #clearing inputs
         for x in entrys:
-            x.delete()
+            x.delete(0,END)
 
 
     #add user button
     Button(form_frame,text="Add User",font=("Arial",15),command=save_to_db).pack(pady=50)
+
+labels = []
 
 #search in users
 def search_users():
@@ -186,6 +188,9 @@ def search_users():
     #search
     def search():
 
+        for x in labels:
+            x.config(text="")
+
         #verification of information
         if len(s_national_id.get()) != 10:
             messagebox.showerror("Formatting error","The national ID must not be less than 10 digits. Please try again.")
@@ -195,14 +200,43 @@ def search_users():
         cursor.execute("SELECT * FROM users WHERE national_id = ? ",(s_national_id.get(),))
         result = cursor.fetchone()
 
-        #show result
-        show_result_frame = Frame(content_frame)
-        show_result_frame.pack(pady=10)
+        if result == None:
+            messagebox.showerror("Not found","Information for the requested user could not be found.")
+            s_national_id.delete(0,END)
+            return
+        else:
+            #show result
+            show_result_frame = Frame(content_frame)
+            show_result_frame.pack(pady=10)
+            L1 =Label(show_result_frame,text="User Information :",font=("Arial",20))
+            L1.pack()
+            L2 = Label(content_frame,text=f"ID : {result[0]}",font=("Arial",18))
+            L2.pack(pady=40)
+            L3 = Label(content_frame,text=f"Full Name : {result[2]} {result[3]}",font=("Arial",18))
+            L3.pack(pady=25)
+            L4 = Label(content_frame,text=f"National ID : {result[1]}",font=("Arial",18))
+            L4.pack(pady=25)
+            L5 = Label(content_frame,text=f"Email : {result[4]}",font=("Arial",18))
+            L5.pack(pady=25)
+            L6 = Label(content_frame,text=f"Mobile Number : {result[5]}",font=("Arial",18))
+            L6.pack(pady=25)
+            L7 = Label(content_frame,text=f"Address : {result[6]}",font=("Arial",18))
+            L7.pack(pady=25)
+            if result[7] == 1:
+                L8 = Label(content_frame,text="Gender : Male",font=("Arial",18))
+                L8.pack(pady=25)
+            else:
+                L8 = Label(content_frame,text="Gender : Femail",font=("Arial",18))
+                L8.pack(pady=25)
 
-        Label(show_result_frame,text="User Information :").pack()
-
-        Label(show_result_frame,text=f"ID : {result[0]}").pack()
-
+        labels.append(L1)
+        labels.append(L2)
+        labels.append(L3)
+        labels.append(L4)
+        labels.append(L5)
+        labels.append(L6)
+        labels.append(L7)
+        labels.append(L8)
 
     #searck button
     Button(s_national_id_frame,text="Search",font=("Arial",15),command=search).pack()
