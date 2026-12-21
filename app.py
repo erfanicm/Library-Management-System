@@ -140,6 +140,8 @@ def add_user():
             messagebox.showerror("Formatting error","None of the fields should be left empty. Please fill in all the fields.")
             return
 
+        cursor.execute("INSERT INTO users(first_name,last_name,email,mobile_number,address,gender) VALUES(?,?,?,?,?,?)",(first_name.get(),last_name.get(),email.get(),mobile_number.get(),address.get(),gender))
+        connection.commit()
         
 
             
