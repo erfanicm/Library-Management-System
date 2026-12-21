@@ -65,7 +65,7 @@ def add_user():
     #email
     email_frame = Frame(form_frame)
     email_frame.pack(pady=10)
-    Label(email_frame,text="Email :",font=("Arial",18)).pack(side="left")
+    Label(email_frame,text="Email :",font=("Arial",18)).pack(side="left",padx=34)
     email = Entry(email_frame,font=("Arial",15))
     email.pack(side="left",padx=50)
 
