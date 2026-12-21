@@ -1,5 +1,7 @@
+#Import Modules
 from tkinter import *
 import sqlite3
+from tkinter import messagebox
 
 #app window configs
 app = Tk()
@@ -83,7 +85,7 @@ def add_user():
     address = Entry(address_frame,font=("Arial",15))
     address.pack(side="left",padx=50)
 
-    
+
     #gender
     gender_frame = Frame(form_frame)
     gender_frame.pack(pady=10)
@@ -95,8 +97,55 @@ def add_user():
     female.pack(side="left",padx=45)
 
 
+    def save_to_db():
+        #uniqueness validation
+
+        #national id
+        cursor.execute("SELECT * FROM users WHERE national_id = ?",(national_id.get(),))
+        n_id_result = cursor.fetchone()
+
+        if n_id_result is not None:
+            if national_id.get() == n_id_result[1]:
+                messagebox.showerror("Registration Failed","This National ID number is already registered.")
+                return
+            
+        #email
+        cursor.execute("SELECT * FROM users WHERE email = ?",(email.get(),))
+        email_result = cursor.fetchone()
+
+        if email_result is not None:
+            if email.get() == email_result[5]:
+                messagebox.showerror("Registration Failed","This Email is already registered.")
+                return
+
+        
+        cursor.execute("SELECT * FROM users WHERE mobile_number = ?",(mobile_number.get(),))
+        mob_result = cursor.fetchone()
+
+        if mob_result is not None:
+            if mobile_number.get() == mob_result[6]:
+                messagebox.showerror("Registration Failed","This Mobile Number is already registered.")
+                return
+
+
+        #verification of information
+        if len(national_id.get()) != 10:
+            messagebox.showerror("Formatting error","The national ID must not be less than 10 digits. Please try again.")
+            return
+
+        if first_name[0].isupper() != True or last_name[0].isupper() != True:
+            messagebox.showerror("Formatting error","The first letters of the first and last name must be capitalized. Please try again.")
+
+        if address.get() == "" or mobile_number.get() == "" or email.get() == "":
+            messagebox.showerror("Formatting error","None of the fields should be left empty. Please fill in all the fields.")
+            return
+
+        
+
+            
+
     #add user button
-    Button(form_frame,text="Add User",font=("Arial",15)).pack(pady=50)
+    Button(form_frame,text="Add User",font=("Arial",15),command=save_to_db).pack(pady=50)
 
 
 Button(main_frame,text="Add User",width=15,font=("Arial",15),command=add_user).pack(pady=40)
