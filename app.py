@@ -3,13 +3,74 @@ import sqlite3
 
 #app window configs
 app = Tk()
+app.title("Library-Management-System")
 app.state("zoomed")
 app.resizable(width=False,height=False)
 
-#connecting to the database
+#connecting to the database & creating tables and database settings
 connection = sqlite3.connect('database.db')
 cursor = connection.cursor()
 
+cursor.execute("CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT, national_id TEXT, first_name TEXT, last_name TEXT, email TEXT, mobile_number TEXT,gender INTEGER)")
+connection.commit()
+
+#sidebar & buttons
+main_frame = Frame(app,width=300,bg="blue")
+main_frame.pack(side="left",fill="y")
+main_frame.pack_propagate(False)
+
+Label(main_frame,text="Menu",bg="blue",font=("Arial",20)).pack(pady=30)
+
+#content frame
+content_frame = Frame(app)
+content_frame.pack(side="right", fill="both", expand=True)
+
+#add user
+def add_user():
+    #clear content_frame
+    for widget in content_frame.winfo_children():
+        widget.destroy()
+
+    #labels
+    Label(content_frame,text="Add User",font=("Arial",30)).pack()
+    Label(content_frame,text="Fill out the form below with the user's information:",font=("Arial",20)).pack(pady=50)
+
+    #form frame
+    form_frame = Frame(content_frame)
+    form_frame.pack(pady=50)
+
+    #forms
+
+    #first name
+    first_name_frame = Frame(form_frame)
+    first_name_frame.pack(pady=10)
+    Label(first_name_frame,text="First Name :",font=("Arial",18)).pack(side="left")
+    first_name = Entry(first_name_frame,font=("Arial",15))
+    first_name.pack(side="left",padx=50)
+
+    #last name
+    last_name_frame = Frame(form_frame)
+    last_name_frame.pack(pady=10)
+    Label(last_name_frame,text="Last Name :",font=("Arial",18)).pack(side="left")
+    last_name = Entry(last_name_frame,font=("Arial",15))
+    last_name.pack(side="left",padx=50)
+
+    #national id
+    national_id_frame = Frame(form_frame)
+    national_id_frame.pack(pady=10)
+    Label(national_id_frame,text="National ID :",font=("Arial",18)).pack(side="left")
+    national_id = Entry(national_id_frame,font=("Arial",15))     
+    national_id.pack(side="left",padx=50)
+
+    #email
+    email_frame = Frame(form_frame)
+    email_frame.pack(pady=10)
+    Label(email_frame,text="Email :",font=("Arial",18)).pack(side="left")
+    email = Entry(email_frame,font=("Arial",15))
+    email.pack(side="left",padx=50)
+
+
+Button(main_frame,text="Add User",width=15,font=("Arial",15),command=add_user).pack(pady=40)
 
 if __name__ == "__main__":
     app.mainloop()
