@@ -138,16 +138,17 @@ def add_user():
 
 
         #verification of information
+
+        if address.get() == "" or mobile_number.get() == "" or email.get() == "" or national_id.get() == "":
+            messagebox.showerror("Formatting error","None of the fields should be left empty. Please fill in all the fields.")
+            return
+        
         if len(national_id.get()) != 10:
             messagebox.showerror("Formatting error","The national ID must not be less than 10 digits. Please try again.")
             return
 
         if first_name.get()[0].isupper() != True or last_name.get()[0].isupper() != True:
             messagebox.showerror("Formatting error","The first letters of the first and last name must be capitalized. Please try again.")
-            return
-
-        if address.get() == "" or mobile_number.get() == "" or email.get() == "":
-            messagebox.showerror("Formatting error","None of the fields should be left empty. Please fill in all the fields.")
             return
 
         #save user in database
@@ -165,8 +166,53 @@ def add_user():
     #add user button
     Button(form_frame,text="Add User",font=("Arial",15),command=save_to_db).pack(pady=50)
 
+#search in users
+def search_users():
 
+    for widget in content_frame.winfo_children():
+        widget.destroy()
+
+    Label(content_frame,text="Search in Users",font=("Arial",30)).pack()
+    Label(content_frame,text="Search among users by National ID :",font=("Arial",20)).pack(pady=50)
+
+    #get national id
+    s_national_id_frame = Frame(content_frame)
+    s_national_id_frame.pack(pady=10)
+
+    Label(s_national_id_frame,text="National ID :",font=("Arial",18)).pack(side="left")
+    s_national_id = Entry(s_national_id_frame,font=("Arial",15))
+    s_national_id.pack(side="left",padx=50)
+
+    #search
+    def search():
+
+        #verification of information
+        if len(s_national_id.get()) != 10:
+            messagebox.showerror("Formatting error","The national ID must not be less than 10 digits. Please try again.")
+            return
+
+        #search
+        cursor.execute("SELECT * FROM users WHERE national_id = ? ",(s_national_id.get(),))
+        result = cursor.fetchone()
+
+        #show result
+        show_result_frame = Frame(content_frame)
+        show_result_frame.pack(pady=10)
+
+        Label(show_result_frame,text="User Information :").pack()
+
+        Label(show_result_frame,text=f"ID : {result[0]}").pack()
+
+
+    #searck button
+    Button(s_national_id_frame,text="Search",font=("Arial",15),command=search).pack()
+
+
+#add user buttom
 Button(main_frame,text="Add User",width=15,font=("Arial",15),command=add_user).pack(pady=40)
+
+#searck in users button
+Button(main_frame,text="Search User",width=15,font=("Arial",15),command=search_users).pack(pady=40)
 
 if __name__ == "__main__":
     app.mainloop()
