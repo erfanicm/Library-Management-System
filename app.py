@@ -19,7 +19,7 @@ connection = sqlite3.connect('database.db')
 cursor = connection.cursor()
 
 #creating the users table
-cursor.execute("CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT, national_id TEXT, first_name TEXT, last_name TEXT, email TEXT, mobile_number TEXT, address TEXT,gender INTEGER,book INTEGER)")
+cursor.execute("CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT, national_id TEXT, first_name TEXT, last_name TEXT, email TEXT, mobile_number TEXT, address TEXT,gender INTEGER,book INTEGER,membership_date TEXT)")
 connection.commit()
 
 #sidebar & buttons
@@ -158,8 +158,12 @@ def add_user():
             messagebox.showerror("Formatting error","The first letters of the first and last name must be capitalized. Please try again.")
             return
 
+        #time calculation
+        time = datetime.now()
+        time = f"{time.year}/{time.month}/{time.day}"
+
         #save user in database
-        cursor.execute("INSERT INTO users(national_id,first_name,last_name,email,mobile_number,address,gender) VALUES(?,?,?,?,?,?,?)",(national_id.get(),first_name.get(),last_name.get(),email.get(),mobile_number.get(),address.get(),gender.get()))
+        cursor.execute("INSERT INTO users(national_id,first_name,last_name,email,mobile_number,address,gender,membership_date) VALUES(?,?,?,?,?,?,?,?)",(national_id.get(),first_name.get(),last_name.get(),email.get(),mobile_number.get(),address.get(),gender.get(),time))
         connection.commit()
 
         #successful message
@@ -222,15 +226,17 @@ def search_users():
             L2 = Label(content_frame,text=f"ID : {result[0]}",font=("Arial",18))
             L2.pack(pady=40)
             L3 = Label(content_frame,text=f"Full Name : {result[2]} {result[3]}",font=("Arial",18))
-            L3.pack(pady=25)
+            L3.pack(pady=20)
             L4 = Label(content_frame,text=f"National ID : {result[1]}",font=("Arial",18))
-            L4.pack(pady=25)
+            L4.pack(pady=20)
             L5 = Label(content_frame,text=f"Email : {result[4]}",font=("Arial",18))
-            L5.pack(pady=25)
+            L5.pack(pady=20)
             L6 = Label(content_frame,text=f"Mobile Number : {result[5]}",font=("Arial",18))
-            L6.pack(pady=25)
+            L6.pack(pady=20)
             L7 = Label(content_frame,text=f"Address : {result[6]}",font=("Arial",18))
-            L7.pack(pady=25)
+            L7.pack(pady=20)
+            L9 = Label(content_frame,text=f"Membership Date : {result[9]}",font=("Arial",18))
+            L9.pack(pady=20)
             if result[7] == 1:
                 L8 = Label(content_frame,text="Gender : Male",font=("Arial",18))
                 L8.pack(pady=25)
@@ -246,6 +252,7 @@ def search_users():
         labels.append(L6)
         labels.append(L7)
         labels.append(L8)
+        labels.append(L9)
 
     #searck button
     Button(s_national_id_frame,text="Search",font=("Arial",15),command=search).pack()
@@ -515,6 +522,27 @@ Button(main_frame,text="Book Management",font=("Arial",15),width=15,command=book
 #library name
 Label(main_frame,text=library_name,font=("Arial",15),width=18,bg="blue").pack(side="bottom")
 
+
+#time & date
+def update_time():
+    time_s = datetime.now()
+
+    date_text = time_s.strftime("%Y/%m/%d")
+    time_text = time_s.strftime("%H:%M:%S")
+
+    time.config(text=f"Time : {time_text}")
+    date.config(text=f"Date : {date_text}")
+
+    app.after(1000,update_time)
+
+dt_frame = Frame(main_frame,bg="blue")
+dt_frame.pack(side="bottom",pady=20)
+time = Label(dt_frame,font=("Arial",18),bg="blue")
+date = Label(dt_frame,font=("Arial",18),bg="blue")
+time.pack(side="bottom",pady=20)
+date.pack(side="bottom")
+
+update_time()
 
 if __name__ == "__main__":
     app.mainloop()
