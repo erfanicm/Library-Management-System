@@ -9,6 +9,7 @@ app.title("Library-Management-System")
 app.state("zoomed")
 app.resizable(width=False,height=False)
 
+#library name
 library_name = "Tabriz Central Library"
 
 
@@ -16,6 +17,7 @@ library_name = "Tabriz Central Library"
 connection = sqlite3.connect('database.db')
 cursor = connection.cursor()
 
+#creating the users table
 cursor.execute("CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT, national_id TEXT, first_name TEXT, last_name TEXT, email TEXT, mobile_number TEXT, address TEXT,gender INTEGER,book INTEGER)")
 connection.commit()
 
