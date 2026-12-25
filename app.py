@@ -11,8 +11,6 @@ app.resizable(width=False,height=False)
 
 library_name = "Tabriz Central Library"
 
-#variable for inputs
-entrys = []
 
 #connecting to the database & creating tables and database settings
 connection = sqlite3.connect('database.db')
@@ -34,6 +32,10 @@ content_frame.pack(side="right", fill="both", expand=True)
 
 #add user
 def add_user():
+
+    #variable for inputs
+    entrys = []
+
     #clear content_frame
     for widget in content_frame.winfo_children():
         widget.destroy()
@@ -244,11 +246,15 @@ def search_users():
     Button(s_national_id_frame,text="Search",font=("Arial",15),command=search).pack()
 
 #books table in database
-cursor.execute("CREATE TABLE IF NOT EXISTS books(serial_number INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT,subject TEXT,year_of_publication INTGER,author TEXT)")
+cursor.execute("CREATE TABLE IF NOT EXISTS books(serial_number INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT,subject TEXT,year_of_publication INTGER,author TEXT,national_id_holder TEXT)")
 connection.commit()
+
 
 #add new book
 def add_n_book():
+
+    #variable for inputs
+    entrys = []
 
     for widget in content_frame.winfo_children():
         widget.destroy()
@@ -260,21 +266,51 @@ def add_n_book():
     #name
     name_frame = Frame(content_frame)
     name_frame.pack(pady=10)
-    Label(name_frame,text="Name :",font=("Arial",18),anchor="w",width=10).pack(side="left")
+    Label(name_frame,text="Name :",font=("Arial",18),anchor="w",width=18).pack(side="left")
     name = Entry(name_frame,font=("Arial",15))
-    name.pack(side="left",padx=30)
+    name.pack(side="left",padx=10)
+    entrys.append(name)
 
     #subject
     subject_frame = Frame(content_frame)
     subject_frame.pack(pady=10)
-    Label(subject_frame,text="Subject :",font=("Arial",18),anchor="w",width=10).pack(side="left")
-    subject = Entry(subject_frame,font=("Arial",15))
-    subject.pack(side="left",padx=30)
+    Label(subject_frame, text="Subject :", font=("Arial", 18), width=18, anchor="w").pack(side="left")
+    subject = Entry(subject_frame, font=("Arial", 15))
+    subject.pack(side="left", padx=10)
+    entrys.append(subject)
+
+    #author
+    author_frame = Frame(content_frame)
+    author_frame.pack(pady=10)
+    Label(author_frame,text="Author :",font=("Arial",18),anchor="w",width=18).pack(side="left")
+    author = Entry(author_frame,font=("Arial",15))
+    author.pack(side="left",padx=10)
+    entrys.append(author)
+
+    #year of publication
+    publication_frame = Frame(content_frame)
+    publication_frame.pack(pady=10)
+    Label(publication_frame, text="Year of Publication :", font=("Arial", 18), width=18, anchor="w").pack(side="left")
+    publication = Entry(publication_frame, font=("Arial", 15))
+    publication.pack(side="left", padx=10)
+    entrys.append(publication)
 
     
-    
+    #add book info to db
+    def add_db():
 
+        if name.get() == "" or subject.get() == "" or author.get() == "" or publication.get() == "":
+            messagebox.showerror("Formatting error","None of the fields should be left empty. Please fill in all the fields.")
+            return
 
+        cursor.execute("INSERT INTO books(name,subject,author,year_of_publication) VALUES(?,?,?,?)",(name.get(),subject.get(),author.get(),int(publication.get())))
+        connection.commit()
+
+        for x in entrys:
+            x.delete(0,END)
+        
+    #add button
+    Button(content_frame,text="Add Book",command=add_db,font=("Arial",15)).pack(pady=50)
 
 
 #add user buttom
