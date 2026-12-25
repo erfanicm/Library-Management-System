@@ -482,7 +482,13 @@ def book_management():
             messagebox.showerror("Erorr","The National ID and serial number do not match.")
             return
 
-        
+        #update the books table
+        cursor.execute("UPDATE books SET national_id_holder = ? , delivery_time = ? , time_reversal = ? WHERE serial_number = ?",(None,None,None,int(book_serial_number2.get())))
+        connection.commit()
+
+        #update the users table
+        cursor.execute("UPDATE users SET book = ? WHERE national_id = ?",(None,horder_nid2.get()))
+        connection.commit()
 
         messagebox.showinfo("Success","Information has been successfully recorded.")
 
@@ -492,8 +498,6 @@ def book_management():
 
     #receive button
     Button(content_frame,text="Submit",font=("Arial",15),command=receive_book).pack(pady=50)
-
-
 
 
 #add user buttom
