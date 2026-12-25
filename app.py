@@ -16,7 +16,7 @@ library_name = "Tabriz Central Library"
 connection = sqlite3.connect('database.db')
 cursor = connection.cursor()
 
-cursor.execute("CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT, national_id TEXT, first_name TEXT, last_name TEXT, email TEXT, mobile_number TEXT, address TEXT,gender INTEGER)")
+cursor.execute("CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT, national_id TEXT, first_name TEXT, last_name TEXT, email TEXT, mobile_number TEXT, address TEXT,gender INTEGER,book INTEGER)")
 connection.commit()
 
 #sidebar & buttons
@@ -329,6 +329,9 @@ def add_n_book():
 #book lending
 def book_lending():
 
+    #variable for inputs
+    entrys = []
+
     for widget in content_frame.winfo_children():
         widget.destroy()
 
@@ -342,6 +345,7 @@ def book_lending():
     Label(book_serial_number_frame,text="Book Serial Number :",font=("Arial",18),anchor="w",width=18).pack(side="left")
     book_serial_number = Entry(book_serial_number_frame,font=("Arial",15))
     book_serial_number.pack(side="left",padx=10)
+    entrys.append(book_serial_number)
 
     #horder info
     horder_nid_frame = Frame(content_frame)
@@ -349,8 +353,57 @@ def book_lending():
     Label(horder_nid_frame,text="Recipient's National ID :",font=("Arial",18),anchor="w",width=18).pack(side="left")
     horder_nid = Entry(horder_nid_frame,font=("Arial",15))
     horder_nid.pack(side="left",padx=10)
+    entrys.append(horder_nid)
 
-    
+    #lending
+    def lending():
+
+        if book_serial_number.get() == "" or horder_nid.get() == "":
+            messagebox.showerror("Formatting error","None of the fields should be left empty. Please fill in all the fields.")
+            return
+
+        cursor.execute("SELECT * FROM users WHERE national_id = ?",(horder_nid.get(),))
+        result = cursor.fetchone()
+
+        if result == None:
+            messagebox.showerror("Eroor","The national ID does not exist in the database.")
+            return
+
+        if book_serial_number.get().isdigit() != True:
+            messagebox.showerror("Formatting error","The Book Serial Number must be a number.")
+            return
+
+
+        cursor.execute("SELECT * FROM books WHERE serial_number = ?",(int(book_serial_number.get()),))
+        result2 = cursor.fetchone()
+
+        if result2 == None:
+            messagebox.showerror("Erorr","The Book Serial Number does not exist in the database.")
+            return
+
+        #submit to db 
+        
+        if result[8] != None:
+            messagebox.showerror("Erorr","The user has already taken a book.")
+            return
+
+        cursor.execute("SELECT * FROM users WHERE book = ?",(int(book_serial_number.get()),))
+        result3 = cursor.fetchone()
+
+        if result3 != None:
+            messagebox.showinfo("Erorr","This book has already been taken by another user.")
+            return
+
+        cursor.execute("UPDATE users SET book = ? WHERE national_id = ?",(int(book_serial_number.get()),horder_nid.get()))
+        connection.commit()
+
+        messagebox.showinfo("Success","Information has been successfully recorded.")
+
+        for x in entrys:
+            x.delete(0,END)
+
+    #lending button
+    Button(content_frame,text="Submit",font=("Arial",15),command=lending).pack(pady=50)
 
 #add user buttom
 Button(main_frame,text="Add User",width=15,font=("Arial",15),command=add_user).pack(pady=40)
