@@ -42,7 +42,7 @@ def add_user():
 
     #labels
     Label(content_frame,text="Add User",font=("Arial",30)).pack()
-    Label(content_frame,text="Fill out the form below with the user's information:",font=("Arial",20)).pack(pady=50)
+    Label(content_frame,text="Fill out the form below with the user's information :",font=("Arial",20)).pack(pady=50)
 
     #form frame
     form_frame = Frame(content_frame)
@@ -326,6 +326,16 @@ def add_n_book():
     Button(content_frame,text="Add Book",command=add_db,font=("Arial",15)).pack(pady=50)
 
 
+#book lending
+def book_lending():
+
+    for widget in content_frame.winfo_children():
+        widget.destroy()
+
+    Label(content_frame,text="Book Lending",font=("Arial",30)).pack()
+    Label(content_frame,text="Fill out the form below to lend a book :",font=("Arial",20)).pack(pady=50)
+
+
 #add user buttom
 Button(main_frame,text="Add User",width=15,font=("Arial",15),command=add_user).pack(pady=40)
 
@@ -335,8 +345,12 @@ Button(main_frame,text="Search User",width=15,font=("Arial",15),command=search_u
 #add new book button
 Button(main_frame,text="Add New Book",width=15,font=("Arial",15),command=add_n_book).pack(pady=40)
 
+#book lending
+Button(main_frame,text="Book Lending",font=("Arial",15),width=15,command=book_lending).pack(pady=40)
+
 #library name
 Label(main_frame,text=library_name,font=("Arial",15),width=18,bg="blue").pack(side="bottom")
+
 
 if __name__ == "__main__":
     app.mainloop()
