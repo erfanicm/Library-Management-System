@@ -175,6 +175,7 @@ labels = []
 #search in users
 def search_users():
 
+    #clear content_frame
     for widget in content_frame.winfo_children():
         widget.destroy()
 
@@ -192,6 +193,7 @@ def search_users():
     #search
     def search():
 
+        #clearing
         for x in labels:
             x.config(text="")
 
@@ -256,9 +258,11 @@ def add_n_book():
     #variable for inputs
     entrys = []
 
+    #clear content_frame
     for widget in content_frame.winfo_children():
         widget.destroy()
-    
+
+    #labels
     Label(content_frame,text="Add New Book",font=("Arial",30)).pack()
     Label(content_frame,text="Fill out the form below to add a new book :",font=("Arial",20)).pack(pady=50)
 
@@ -319,6 +323,7 @@ def add_n_book():
 
         messagebox.showinfo("Success","Information has been successfully recorded.")
 
+        #clearing the number of inputs
         for x in entrys:
             x.delete(0,END)
         
@@ -332,9 +337,11 @@ def book_lending():
     #variable for inputs
     entrys = []
 
+    #clear content_frame
     for widget in content_frame.winfo_children():
         widget.destroy()
 
+    #labels
     Label(content_frame,text="Book Lending",font=("Arial",30)).pack()
     Label(content_frame,text="Fill out the form below to lend a book :",font=("Arial",20)).pack(pady=50)
 
@@ -358,50 +365,56 @@ def book_lending():
     #lending
     def lending():
 
+        #checking that data is not empty
         if book_serial_number.get() == "" or horder_nid.get() == "":
             messagebox.showerror("Formatting error","None of the fields should be left empty. Please fill in all the fields.")
             return
 
+        #checking for the existence of a national id in the database
         cursor.execute("SELECT * FROM users WHERE national_id = ?",(horder_nid.get(),))
         result = cursor.fetchone()
-
         if result == None:
             messagebox.showerror("Eroor","The national ID does not exist in the database.")
             return
 
+        #checking if data is numeric
         if book_serial_number.get().isdigit() != True:
             messagebox.showerror("Formatting error","The Book Serial Number must be a number.")
             return
 
-
+        #Checking whether the book exists
         cursor.execute("SELECT * FROM books WHERE serial_number = ?",(int(book_serial_number.get()),))
         result2 = cursor.fetchone()
-
         if result2 == None:
             messagebox.showerror("Erorr","The Book Serial Number does not exist in the database.")
             return
 
         #submit to db 
         
+        #checking whether the user has previously borrowed a book
         if result[8] != None:
             messagebox.showerror("Erorr","The user has already taken a book.")
             return
 
+        #checking whether this book has already been taken by another user
         cursor.execute("SELECT * FROM users WHERE book = ?",(int(book_serial_number.get()),))
         result3 = cursor.fetchone()
-
         if result3 != None:
             messagebox.showinfo("Erorr","This book has already been taken by another user.")
             return
 
+        #update user table
         cursor.execute("UPDATE users SET book = ? WHERE national_id = ?",(int(book_serial_number.get()),horder_nid.get()))
         connection.commit()
 
+        #update the books table
         cursor.execute("UPDATE books SET national_id_holder = ? WHERE serial_number = ?",(horder_nid.get(),int(book_serial_number.get())))
         connection.commit()
 
+
         messagebox.showinfo("Success","Information has been successfully recorded.")
 
+        #clearing the number of inputs
         for x in entrys:
             x.delete(0,END)
 
