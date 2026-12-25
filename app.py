@@ -303,8 +303,14 @@ def add_n_book():
             messagebox.showerror("Formatting error","None of the fields should be left empty. Please fill in all the fields.")
             return
 
+        if publication.get().isdigit() != True:
+            messagebox.showerror("Formatting error","The publication year must be a number.")
+            return
+
         cursor.execute("INSERT INTO books(name,subject,author,year_of_publication) VALUES(?,?,?,?)",(name.get(),subject.get(),author.get(),int(publication.get())))
         connection.commit()
+
+        messagebox.showinfo("Success","Information has been successfully recorded.")
 
         for x in entrys:
             x.delete(0,END)
