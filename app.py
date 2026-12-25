@@ -397,7 +397,8 @@ def book_lending():
         cursor.execute("UPDATE users SET book = ? WHERE national_id = ?",(int(book_serial_number.get()),horder_nid.get()))
         connection.commit()
 
-        cursor.execute("UPDATE books SET national_id_holder = ? WHERE ")
+        cursor.execute("UPDATE books SET national_id_holder = ? WHERE serial_number = ?",(horder_nid.get(),int(book_serial_number.get())))
+        connection.commit()
 
         messagebox.showinfo("Success","Information has been successfully recorded.")
 
