@@ -383,8 +383,8 @@ def book_management():
             return
 
         #checking if data is numeric
-        if book_serial_number.get().isdigit() != True:
-            messagebox.showerror("Formatting error","The Book Serial Number must be a number.")
+        if book_serial_number.get().isdigit() != True or horder_nid.get().isdigit() != True:
+            messagebox.showerror("Formatting error","The Book Serial Number or National ID must be a number.")
             return
 
         #Checking whether the book exists
@@ -458,10 +458,31 @@ def book_management():
     #receive book
     def receive_book():
 
+        #checking that data is not empty
         if book_serial_number2.get() == "" or horder_nid2.get() == "":
             messagebox.showerror("Formatting error","None of the fields should be left empty. Please fill in all the fields.")
             return
 
+        #checking if data is numeric
+        if book_serial_number2.get().isdigit() != True or horder_nid2.get().isdigit() != True:
+            messagebox.showerror("Formatting error","The Book Serial Number or National ID must be a number.")
+            return
+
+        #checking for the existence of the national id and serial number in the database
+        cursor.execute("SELECT * FROM users WHERE national_id = ?",(horder_nid2.get(),))
+        result = cursor.fetchone()
+        cursor.execute("SELECT * FROM books WHERE serial_number = ?",(int(book_serial_number2.get()),))
+        result2 = cursor.fetchone()
+        if result == None or result2 == None:
+            messagebox.showerror("Erorr","The Book Serial Number or National ID does not exist in the database.")
+            return
+
+        #verifying the correspondence between the national id and the serial number
+        if result2[5] != horder_nid2.get() or result[8] != int(book_serial_number2.get()):
+            messagebox.showerror("Erorr","The National ID and serial number do not match.")
+            return
+
+        
 
         messagebox.showinfo("Success","Information has been successfully recorded.")
 
