@@ -435,6 +435,45 @@ def book_management():
 
 
     #taking delivery
+    #labels
+    Label(content_frame,text="Fill out the form below to receive the book :",font=("Arial",20)).pack(pady=50)
+
+    #get book & holder info
+    #book
+    book_serial_number_frame2 = Frame(content_frame)
+    book_serial_number_frame2.pack(pady=10)
+    Label(book_serial_number_frame2,text="Book Serial Number :",font=("Arial",18),anchor="w",width=18).pack(side="left")
+    book_serial_number2 = Entry(book_serial_number_frame2,font=("Arial",15))
+    book_serial_number2.pack(side="left",padx=10)
+    entrys.append(book_serial_number2)
+
+    #horder info
+    horder_nid_frame2 = Frame(content_frame)
+    horder_nid_frame2.pack(pady=30)
+    Label(horder_nid_frame2,text="Recipient's National ID :",font=("Arial",18),anchor="w",width=18).pack(side="left")
+    horder_nid2 = Entry(horder_nid_frame2,font=("Arial",15))
+    horder_nid2.pack(side="left",padx=10)
+    entrys.append(horder_nid2)
+
+    #receive book
+    def receive_book():
+
+        if book_serial_number2.get() == "" or horder_nid2.get() == "":
+            messagebox.showerror("Formatting error","None of the fields should be left empty. Please fill in all the fields.")
+            return
+
+
+        messagebox.showinfo("Success","Information has been successfully recorded.")
+
+        #clearing the number of inputs
+        for x in entrys:
+            x.delete(0,END)
+
+    #receive button
+    Button(content_frame,text="Submit",font=("Arial",15),command=receive_book).pack(pady=50)
+
+
+
 
 #add user buttom
 Button(main_frame,text="Add User",width=15,font=("Arial",15),command=add_user).pack(pady=40)
