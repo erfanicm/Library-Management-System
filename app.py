@@ -2,6 +2,7 @@
 from tkinter import *
 import sqlite3
 from tkinter import messagebox
+from datetime import timedelta , datetime
 
 #app window configs
 app = Tk()
@@ -250,7 +251,7 @@ def search_users():
     Button(s_national_id_frame,text="Search",font=("Arial",15),command=search).pack()
 
 #books table in database
-cursor.execute("CREATE TABLE IF NOT EXISTS books(serial_number INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT,subject TEXT,year_of_publication INTGER,author TEXT,national_id_holder TEXT,shelf_address TEXT)")
+cursor.execute("CREATE TABLE IF NOT EXISTS books(serial_number INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT,subject TEXT,year_of_publication INTEGER,author TEXT,national_id_holder TEXT,shelf_address TEXT,delivery_time TEXT,time_reversal TEXT)")
 connection.commit()
 
 
@@ -333,8 +334,8 @@ def add_n_book():
     Button(content_frame,text="Add Book",command=add_db,font=("Arial",15)).pack(pady=50)
 
 
-#book lending
-def book_lending():
+#book management
+def book_management():
 
     #variable for inputs
     entrys = []
@@ -344,7 +345,9 @@ def book_lending():
         widget.destroy()
 
     #labels
-    Label(content_frame,text="Book Lending",font=("Arial",30)).pack()
+    Label(content_frame,text="Book Management",font=("Arial",30)).pack()
+
+    #lending
     Label(content_frame,text="Fill out the form below to lend a book :",font=("Arial",20)).pack(pady=50)
 
     #get book & holder info
@@ -405,12 +408,19 @@ def book_lending():
             messagebox.showinfo("Erorr","This book has already been taken by another user.")
             return
 
+        #time calculation
+        time = datetime.now()
+        time_reversal = time + timedelta(days=14)
+
+        time = f"{time.year}/{time.month}/{time.day}" 
+        time_reversal = f"{time_reversal.year}/{time_reversal.month}/{time_reversal.day}"
+
         #update user table
         cursor.execute("UPDATE users SET book = ? WHERE national_id = ?",(int(book_serial_number.get()),horder_nid.get()))
         connection.commit()
 
         #update the books table
-        cursor.execute("UPDATE books SET national_id_holder = ? WHERE serial_number = ?",(horder_nid.get(),int(book_serial_number.get())))
+        cursor.execute("UPDATE books SET national_id_holder = ? , delivery_time = ? , time_reversal = ? WHERE serial_number = ?",(horder_nid.get(),time,time_reversal,int(book_serial_number.get())))
         connection.commit()
 
 
@@ -423,6 +433,9 @@ def book_lending():
     #lending button
     Button(content_frame,text="Submit",font=("Arial",15),command=lending).pack(pady=50)
 
+
+    #taking delivery
+
 #add user buttom
 Button(main_frame,text="Add User",width=15,font=("Arial",15),command=add_user).pack(pady=40)
 
@@ -432,8 +445,8 @@ Button(main_frame,text="Search User",width=15,font=("Arial",15),command=search_u
 #add new book button
 Button(main_frame,text="Add New Book",width=15,font=("Arial",15),command=add_n_book).pack(pady=40)
 
-#book lending
-Button(main_frame,text="Book Lending",font=("Arial",15),width=15,command=book_lending).pack(pady=40)
+#book management
+Button(main_frame,text="Book Management",font=("Arial",15),width=15,command=book_management).pack(pady=40)
 
 #library name
 Label(main_frame,text=library_name,font=("Arial",15),width=18,bg="blue").pack(side="bottom")
