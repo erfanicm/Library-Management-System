@@ -335,6 +335,22 @@ def book_lending():
     Label(content_frame,text="Book Lending",font=("Arial",30)).pack()
     Label(content_frame,text="Fill out the form below to lend a book :",font=("Arial",20)).pack(pady=50)
 
+    #get book & holder info
+    #book
+    book_serial_number_frame = Frame(content_frame)
+    book_serial_number_frame.pack(pady=10)
+    Label(book_serial_number_frame,text="Book Serial Number :",font=("Arial",18),anchor="w",width=18).pack(side="left")
+    book_serial_number = Entry(book_serial_number_frame,font=("Arial",15))
+    book_serial_number.pack(side="left",padx=10)
+
+    #horder info
+    horder_nid_frame = Frame(content_frame)
+    horder_nid_frame.pack(pady=30)
+    Label(horder_nid_frame,text="Recipient's National ID :",font=("Arial",18),anchor="w",width=18).pack(side="left")
+    horder_nid = Entry(horder_nid_frame,font=("Arial",15))
+    horder_nid.pack(side="left",padx=10)
+
+    
 
 #add user buttom
 Button(main_frame,text="Add User",width=15,font=("Arial",15),command=add_user).pack(pady=40)
