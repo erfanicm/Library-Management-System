@@ -9,6 +9,8 @@ app.title("Library-Management-System")
 app.state("zoomed")
 app.resizable(width=False,height=False)
 
+library_name = "Tabriz Central Library"
+
 #variable for inputs
 entrys = []
 
@@ -241,12 +243,51 @@ def search_users():
     #searck button
     Button(s_national_id_frame,text="Search",font=("Arial",15),command=search).pack()
 
+#books table in database
+cursor.execute("CREATE TABLE IF NOT EXISTS books(serial_number INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT,subject TEXT,year_of_publication INTGER,author TEXT)")
+connection.commit()
+
+#add new book
+def add_n_book():
+
+    for widget in content_frame.winfo_children():
+        widget.destroy()
+    
+    Label(content_frame,text="Add New Book",font=("Arial",30)).pack()
+    Label(content_frame,text="Fill out the form below to add a new book :",font=("Arial",20)).pack(pady=50)
+
+    #get book info
+    #name
+    name_frame = Frame(content_frame)
+    name_frame.pack(pady=10)
+    Label(name_frame,text="Name :",font=("Arial",18),anchor="w",width=10).pack(side="left")
+    name = Entry(name_frame,font=("Arial",15))
+    name.pack(side="left",padx=30)
+
+    #subject
+    subject_frame = Frame(content_frame)
+    subject_frame.pack(pady=10)
+    Label(subject_frame,text="Subject :",font=("Arial",18),anchor="w",width=10).pack(side="left")
+    subject = Entry(subject_frame,font=("Arial",15))
+    subject.pack(side="left",padx=30)
+
+    
+    
+
+
+
 
 #add user buttom
 Button(main_frame,text="Add User",width=15,font=("Arial",15),command=add_user).pack(pady=40)
 
 #searck in users button
 Button(main_frame,text="Search User",width=15,font=("Arial",15),command=search_users).pack(pady=40)
+
+#add new book button
+Button(main_frame,text="Add New Book",width=15,font=("Arial",15),command=add_n_book).pack(pady=40)
+
+#library name
+Label(main_frame,text=library_name,font=("Arial",15),width=18,bg="blue").pack(side="bottom")
 
 if __name__ == "__main__":
     app.mainloop()
