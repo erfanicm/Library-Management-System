@@ -246,7 +246,7 @@ def search_users():
     Button(s_national_id_frame,text="Search",font=("Arial",15),command=search).pack()
 
 #books table in database
-cursor.execute("CREATE TABLE IF NOT EXISTS books(serial_number INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT,subject TEXT,year_of_publication INTGER,author TEXT,national_id_holder TEXT)")
+cursor.execute("CREATE TABLE IF NOT EXISTS books(serial_number INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT,subject TEXT,year_of_publication INTGER,author TEXT,national_id_holder TEXT,shelf_address TEXT)")
 connection.commit()
 
 
@@ -295,11 +295,18 @@ def add_n_book():
     publication.pack(side="left", padx=10)
     entrys.append(publication)
 
+    #shelf address
+    shelf_address_frame = Frame(content_frame)
+    shelf_address_frame.pack(pady=10)
+    Label(shelf_address_frame,text="Shelf Address :",font=("Arial",18),anchor="w",width=18).pack(side="left")
+    shelf_address = Entry(shelf_address_frame,font=("Arial",15))
+    shelf_address.pack(side="left",padx=10)
+    entrys.append(shelf_address)
     
     #add book info to db
     def add_db():
 
-        if name.get() == "" or subject.get() == "" or author.get() == "" or publication.get() == "":
+        if name.get() == "" or subject.get() == "" or author.get() == "" or publication.get() == "" or shelf_address.get() == "":
             messagebox.showerror("Formatting error","None of the fields should be left empty. Please fill in all the fields.")
             return
 
@@ -307,7 +314,7 @@ def add_n_book():
             messagebox.showerror("Formatting error","The publication year must be a number.")
             return
 
-        cursor.execute("INSERT INTO books(name,subject,author,year_of_publication) VALUES(?,?,?,?)",(name.get(),subject.get(),author.get(),int(publication.get())))
+        cursor.execute("INSERT INTO books(name,subject,author,year_of_publication,shelf_address) VALUES(?,?,?,?,?)",(name.get(),subject.get(),author.get(),int(publication.get()),shelf_address.get()))
         connection.commit()
 
         messagebox.showinfo("Success","Information has been successfully recorded.")
