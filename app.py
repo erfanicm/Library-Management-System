@@ -516,24 +516,25 @@ def borrowed_books_list():
     #labels
     Label(content_frame,text="Borrowed Books List",font=("Arial",30)).pack()
 
-    #retrieving data from the database
-    cursor.execute("SELECT * FROM books")
-    result = cursor.fetchone()
-
-    #reviewing information and completing data
-    if result != None:
-        if result[5] != None:
-            cursor.execute("SELECT first_name,last_name,mobile_number FROM users WHERE national_id = ?",(result[5],))
-            result1 = cursor.fetchone()
-
-
     #show result
     Label(content_frame,text="Serial Number        Book Name        Tacker Name        Tacker Mobile Number        Delivery Date",font=("Arial",20)).pack(pady=50)
     canvas = Canvas(content_frame, width=1500, height=10, highlightthickness=0)
     canvas.pack()
     canvas.create_line(0, 5, 1500, 5, fill="black", width=3)
 
-    print(result)
+    #retrieving data from the database
+    cursor.execute("SELECT * FROM books")
+    result = cursor.fetchall()
+
+    #reviewing information and completing data
+    if result != None:
+        for book in result:
+            if book[5] != None:
+                cursor.execute("SELECT first_name,last_name,mobile_number FROM users WHERE national_id = ?",(book[5],))
+                result1 = cursor.fetchone()
+                Label(content_frame,text=f"{book[0]}            {book[1]}            {result1[0]} {result1[1]}            {result1[2]}              {book[8]}",font=("Arial",18)).pack(pady=20)
+
+    
 
 #add user buttom
 Button(main_frame,text="Add User",width=15,font=("Arial",15),command=add_user).pack(pady=40)
