@@ -506,6 +506,11 @@ def book_management():
     #receive button
     Button(content_frame,text="Submit",font=("Arial",15),command=receive_book).pack(pady=50)
 
+#borrowed books list
+def borrowed_books_list():
+    #clear content_frame
+    for widget in content_frame.winfo_children():
+        widget.destroy()
 
 #add user buttom
 Button(main_frame,text="Add User",width=15,font=("Arial",15),command=add_user).pack(pady=40)
@@ -518,6 +523,9 @@ Button(main_frame,text="Add New Book",width=15,font=("Arial",15),command=add_n_b
 
 #book management
 Button(main_frame,text="Book Management",font=("Arial",15),width=15,command=book_management).pack(pady=40)
+
+#borrowed books list
+Button(main_frame,text="Borrowed Books",font=("Arial",15),width=15,command=borrowed_books_list).pack(pady=40)
 
 #library name
 Label(main_frame,text=library_name,font=("Arial",15),width=18,bg="blue").pack(side="bottom")
