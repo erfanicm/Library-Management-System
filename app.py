@@ -526,9 +526,14 @@ def borrowed_books_list():
             cursor.execute("SELECT first_name,last_name,mobile_number FROM users WHERE national_id = ?",(result[5],))
             result1 = cursor.fetchone()
 
-    #show result
-    Label(content_frame,text="Serial Number        Book Name        Tacker Name        Tacker Mobile Number        Delivery Date",font=("Arial",20)).pack(pady=50)   
 
+    #show result
+    Label(content_frame,text="Serial Number        Book Name        Tacker Name        Tacker Mobile Number        Delivery Date",font=("Arial",20)).pack(pady=50)
+    canvas = Canvas(content_frame, width=1500, height=10, highlightthickness=0)
+    canvas.pack()
+    canvas.create_line(0, 5, 1500, 5, fill="black", width=3)
+
+    print(result)
 
 #add user buttom
 Button(main_frame,text="Add User",width=15,font=("Arial",15),command=add_user).pack(pady=40)
